@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>List Your Service - VenueVibe</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <style>
+        /* --- INDIAN WEDDING PALETTE --- */
+        :root {
+            --color-primary: #C59A5A; /* Rich Gold */
+            --color-secondary: #F4A7B9; /* Blush Pink */
+            --color-maroon: #4E0C0C; /* Deep Maroon */
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            @apply text-gray-900 bg-white;
+            scroll-behavior: smooth;
+        }
+
+        .gradient-text {
+            background: linear-gradient(90deg, #4E0C0C 0%, #C59A5A 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .form-container {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .form-section {
+            background: linear-gradient(135deg, #fef9f5 0%, #fef5f7 100%);
+            padding: 80px 0;
+        }
+
+        .btn-primary {
+            @apply bg-gradient-to-r from-[#4E0C0C] to-[#C59A5A] text-white px-8 py-4 rounded-lg font-semibold hover:opacity-90 transition-all duration-300 transform hover:scale-105 shadow-lg;
+        }
+
+        .form-input, .form-select, .form-textarea {
+            @apply w-full px-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-[#C59A5A] focus:border-transparent transition-all duration-200 text-gray-700;
+            background-color: #fff;
+        }
+
+        .form-label {
+            @apply block text-gray-700 text-sm font-semibold mb-2;
+        }
+
+        .form-group {
+            @apply mb-6;
+        }
+
+        .section-title {
+            @apply text-4xl font-bold mb-2 text-center;
+            background: linear-gradient(90deg, #4E0C0C 0%, #C59A5A 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-subtitle {
+            @apply text-gray-600 text-center max-w-2xl mx-auto mb-12 text-lg;
+        }
+
+        .feature-card {
+            @apply bg-white p-6 rounded-xl shadow-md border border-gray-100 hover:shadow-lg transition-all duration-300;
+        }
+
+        .feature-icon {
+            @apply w-12 h-12 rounded-full bg-[#FEF5F7] flex items-center justify-center text-[#C59A5A] text-xl mb-4;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="bg-white shadow-sm">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="index.html" class="text-2xl font-bold text-blue-600">VenueVibee</a>
+            <nav class="hidden md:flex space-x-8">
+                <a href="index.html" class="text-gray-700 hover:text-blue-600">Home</a>
+                <a href="browse-venues.html" class="text-gray-700 hover:text-blue-600">Browse Venues</a>
+                <a href="services.html" class="text-gray-700 hover:text-blue-600">Services</a>
+                <a href="#" class="text-blue-600 font-semibold">List Your Service</a>
+            </nav>
+            <div class="flex items-center space-x-4">
+                <a href="#" class="text-gray-700 hover:text-blue-600">Sign In</a>
+                <a href="#" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition duration-200">Sign Up</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative py-20 bg-gradient-to-r from-[#4E0C0C] to-[#C59A5A] text-white overflow-hidden">
+        <div class="absolute inset-0 opacity-10">
+            <div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNNDAgMTAuMDFjLTE2LjU2IDAtMzAgMTMuNDQtMzAgMzBzMTMuNDQgMzAgMzAgMzBzMzAtMTMuNDQgMzAtMzBzLTEzLjQ0LTMwLTMwLTMwem0wIDU1Yy0xMy44MSAwLTI1LTExLjE5LTI1LTI1czExLjE5LTI1IDI1LTI1czI1IDExLjE5IDI1IDI1cy0xMS4xOSAyNS0yNSAyNXoiIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iMC4xIi8+PC9zdmc+')]" style="background-size: 60px 60px;"></div>
+        </div>
+        <div class="container mx-auto px-4 relative z-10 text-center">
+            <h1 class="text-5xl font-bold mb-6">List Your Service on <span class="text-[#F4A7B9]">VenueVibee</span></h1>
+            <p class="text-xl max-w-3xl mx-auto mb-8">Join our premium network of event professionals and connect with thousands of clients looking for exceptional services.</p>
+            <div class="flex justify-center space-x-4">
+                <a href="#benefits" class="btn-primary px-8 py-3 text-lg">Learn More</a>
+                <a href="#listing-form" class="bg-white text-[#4E0C0C] px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-all duration-300">Get Started</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section id="benefits" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="section-title mb-4">Why List With Us?</h2>
+            <p class="section-subtitle">Join our exclusive network of premium service providers and grow your business with VenueVibee</p>
+            
+            <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <div class="feature-card hover:border-[#F4A7B9] transition-all duration-300">
+                    <div class="feature-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-gray-800">Premium Visibility</h3>
+                    <p class="text-gray-600">Get featured in front of thousands of potential clients actively searching for services like yours.</p>
+                </div>
+                
+                <div class="feature-card hover:border-[#F4A7B9] transition-all duration-300">
+                    <div class="feature-icon">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-gray-800">Seamless Bookings</h3>
+                    <p class="text-gray-600">Our intuitive platform makes it easy for clients to discover and book your services instantly.</p>
+                </div>
+                
+                <div class="feature-card hover:border-[#F4A7B9] transition-all duration-300">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-gray-800">Secure Payments</h3>
+                    <p class="text-gray-600">Get paid securely and on time with our reliable payment processing system.</p>
+                </div>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto mt-8">
+                <div class="feature-card hover:border-[#F4A7B9] transition-all duration-300">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-gray-800">Performance Insights</h3>
+                    <p class="text-gray-600">Track your listing's performance with detailed analytics and customer engagement metrics.</p>
+                </div>
+                
+                <div class="feature-card hover:border-[#F4A7B9] transition-all duration-300">
+                    <div class="feature-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-gray-800">Premium Support</h3>
+                    <p class="text-gray-600">Dedicated support team to help you optimize your listing and maximize bookings.</p>
+                </div>
+                
+                <div class="feature-card hover:border-[#F4A7B9] transition-all duration-300">
+                    <div class="feature-icon">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-gray-800">Featured Listings</h3>
+                    <p class="text-gray-600">Get featured in our premium listings and reach even more potential clients.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Service Listing Form -->
+    <section id="listing-form" class="form-section py-20">
+        <div class="container mx-auto px-4">
+            <h2 class="section-title mb-4">List Your Service</h2>
+            <p class="section-subtitle">Fill in the details below to create your service listing</p>
+            
+            <div class="max-w-4xl mx-auto form-container p-8 md:p-12">
+                <div class="flex items-center justify-center mb-8">
+                    <div class="w-16 h-1 bg-gradient-to-r from-[#C59A5A] to-[#4E0C0C] rounded-full"></div>
+                    <span class="mx-4 text-gray-400"><i class="fas fa-star text-[#C59A5A]"></i></span>
+                    <div class="w-16 h-1 bg-gradient-to-r from-[#4E0C0C] to-[#C59A5A] rounded-full"></div>
+                </div>
+                
+                <form id="venueForm" class="space-y-6">
+                    <!-- Basic Information -->
+                    <!-- Service Type Section -->
+                    <div class="mb-10">
+                        <h3 class="text-xl font-bold text-gray-800 mb-6 pb-3 border-b border-gray-100 flex items-center">
+                            <span class="w-8 h-8 rounded-full bg-[#FEF5F7] text-[#C59A5A] flex items-center justify-center mr-3">1</span>
+                            Service Information
+                        </h3>
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div class="form-group">
+                                <label for="serviceName" class="form-label">Service/Business Name <span class="text-red-500">*</span></label>
+                                <input type="text" id="serviceName" name="serviceName" required class="form-input" 
+                                       placeholder="e.g., Royal Banquets, Pixel Perfect Photography">
+                            </div>
+                            <div class="form-group">
+                                <label for="serviceType" class="form-label">Service Category <span class="text-red-500">*</span></label>
+                                <select id="serviceType" name="serviceType" required class="form-select">
+                                    <option value="">Select a category</option>
+                                    <option value="venue">🏛️ Venue</option>
+                                    <option value="catering">🍽️ Catering</option>
+                                    <option value="photography">📸 Photography</option>
+                                    <option value="entertainment">🎤 Entertainment</option>
+                                    <option value="stylist">💇 Stylist</option>
+                                    <option value="decor">🎨 Decor</option>
+                                    <option value="event-planner">📅 Event Planner</option>
+                                    <option value="other">✨ Other Service</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="capacity" class="form-label">Maximum Capacity *</label>
+                                <input type="number" id="capacity" name="capacity" required class="form-input" placeholder="e.g., 200">
+                            </div>
+                            <div>
+                                <label for="priceRange" class="form-label">Starting Price (per event) *</label>
+                                <div class="relative">
+                                    <span class="absolute left-3 top-3 text-gray-500">₹</span>
+                                    <input type="number" id="priceRange" name="priceRange" required class="pl-8 form-input" placeholder="e.g., 50000">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Location Information -->
+                    <!-- Location Information -->
+                    <div class="mb-10">
+                        <h3 class="text-xl font-bold text-gray-800 mb-6 pb-3 border-b border-gray-100 flex items-center">
+                            <span class="w-8 h-8 rounded-full bg-[#FEF5F7] text-[#C59A5A] flex items-center justify-center mr-3">4</span>
+                            Location Information
+                        </h3>
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div class="md:col-span-2 form-group">
+                                <label for="address" class="form-label">Business Address <span class="text-red-500">*</span></label>
+                                <div class="relative">
+                                    <div class="absolute inset-y-0 left-0 pl-3 pt-3 pointer-events-none">
+                                        <i class="fas fa-map-marker-alt text-gray-400"></i>
+                                    </div>
+                                    <input type="text" id="address" name="address" required 
+                                           class="pl-10 form-input" placeholder="Full business address">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="city" class="form-label">City <span class="text-red-500">*</span></label>
+                                <div class="relative">
+                                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                        <i class="fas fa-city text-gray-400"></i>
+                                    </div>
+                                    <input type="text" id="city" name="city" required 
+                                           class="pl-10 form-input" placeholder="e.g., Mumbai">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="state" class="form-label">State <span class="text-red-500">*</span></label>
+                                <div class="relative">
+                                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                        <i class="fas fa-map-marked-alt text-gray-400"></i>
+                                    </div>
+                                    <input type="text" id="state" name="state" required 
+                                           class="pl-10 form-input" placeholder="e.g., Maharashtra">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Amenities -->
+                    <div class="pt-4">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-4 pb-2 border-b">Amenities</h3>
+                        <p class="text-sm text-gray-600 mb-4">Select all amenities available at your venue</p>
+                        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+                            <label class="inline-flex items-center">
+                                <input type="checkbox" name="amenities" value="ac" class="rounded text-blue-600">
+                                <span class="ml-2 text-gray-700">Air Conditioning</span>
+                            </label>
+                            <label class="inline-flex items-center">
+                                <input type="checkbox" name="amenities" value="parking" class="rounded text-blue-600">
+                                <span class="ml-2 text-gray-700">Parking</span>
+                            </label>
+                            <label class="inline-flex items-center">
+                                <input type="checkbox" name="amenities" value="wifi" class="rounded text-blue-600">
+                                <span class="ml-2 text-gray-700">Free WiFi</span>
+                            </label>
+                            <label class="inline-flex items-center">
+                                <input type="checkbox" name="amenities" value="catering" class="rounded text-blue-600">
+                                <span class="ml-2 text-gray-700">In-house Catering</span>
+                            </label>
+                            <label class="inline-flex items-center">
+                                <input type="checkbox" name="amenities" value="audio" class="rounded text-blue-600">
+                                <span class="ml-2 text-gray-700">Audio/Visual Equipment</span>
+                            </label>
+                            <label class="inline-flex items-center">
+                                <input type="checkbox" name="amenities" value="furniture" class="rounded text-blue-600">
+                                <span class="ml-2 text-gray-700">Furniture</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Service Features -->
+                    <div class="mb-10">
+                        <h3 class="text-xl font-bold text-gray-800 mb-6 pb-3 border-b border-gray-100 flex items-center">
+                            <span class="w-8 h-8 rounded-full bg-[#FEF5F7] text-[#C59A5A] flex items-center justify-center mr-3">5</span>
+                            Service Features & Amenities
+                        </h3>
+                        <p class="text-gray-600 mb-4">Select all that apply to your service:</p>
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div class="flex items-center p-3 rounded-lg border border-gray-200 hover:border-[#C59A5A] transition-colors">
+                                <input type="checkbox" id="amenity1" name="amenities" value="wifi" class="h-5 w-5 text-[#C59A5A] focus:ring-[#C59A5A] border-gray-300 rounded">
+                                <label for="amenity1" class="ml-3 block text-sm font-medium text-gray-700">📶 Free WiFi</label>
+                            </div>
+                            <div class="flex items-center p-3 rounded-lg border border-gray-200 hover:border-[#C59A5A] transition-colors">
+                                <input type="checkbox" id="amenity2" name="amenities" value="parking" class="h-5 w-5 text-[#C59A5A] focus:ring-[#C59A5A] border-gray-300 rounded">
+                                <label for="amenity2" class="ml-3 block text-sm font-medium text-gray-700">🅿️ Parking Available</label>
+                            </div>
+                            <div class="flex items-center p-3 rounded-lg border border-gray-200 hover:border-[#C59A5A] transition-colors">
+                                <input type="checkbox" id="amenity3" name="amenities" value="ac" class="h-5 w-5 text-[#C59A5A] focus:ring-[#C59A5A] border-gray-300 rounded">
+                                <label for="amenity3" class="ml-3 block text-sm font-medium text-gray-700">❄️ Air Conditioning</label>
+                            </div>
+                            <div class="flex items-center p-3 rounded-lg border border-gray-200 hover:border-[#C59A5A] transition-colors">
+                                <input type="checkbox" id="amenity4" name="amenities" value="catering" class="h-5 w-5 text-[#C59A5A] focus:ring-[#C59A5A] border-gray-300 rounded">
+                                <label for="amenity4" class="ml-3 block text-sm font-medium text-gray-700">🍽️ In-house Catering</label>
+                            </div>
+                            <div class="flex items-center p-3 rounded-lg border border-gray-200 hover:border-[#C59A5A] transition-colors">
+                                <input type="checkbox" id="amenity5" name="amenities" value="equipment" class="h-5 w-5 text-[#C59A5A] focus:ring-[#C59A5A] border-gray-300 rounded">
+                                <label for="amenity5" class="ml-3 block text-sm font-medium text-gray-700">🎤 AV Equipment</label>
+                            </div>
+                            <div class="flex items-center p-3 rounded-lg border border-gray-200 hover:border-[#C59A5A] transition-colors">
+                                <input type="checkbox" id="amenity6" name="amenities" value="outdoor" class="h-5 w-5 text-[#C59A5A] focus:ring-[#C59A5A] border-gray-300 rounded">
+                                <label for="amenity6" class="ml-3 block text-sm font-medium text-gray-700">🌳 Outdoor Space</label>
+                            </div>
+                        </div>
+                        <div class="mt-4">
+                            <label for="otherAmenities" class="block text-sm font-medium text-gray-700 mb-2">Additional Features</label>
+                            <input type="text" id="otherAmenities" name="otherAmenities" class="form-input" placeholder="List any other features or special requirements">
+                        </div>
+                    </div>
+
+                    <!-- Photos Section -->
+                    <div class="mb-10">
+                        <h3 class="text-xl font-bold text-gray-800 mb-6 pb-3 border-b border-gray-100 flex items-center">
+                            <span class="w-8 h-8 rounded-full bg-[#FEF5F7] text-[#C59A5A] flex items-center justify-center mr-3">6</span>
+                            Service Photos
+                        </h3>
+                        <p class="text-gray-600 mb-4">Upload high-quality photos that showcase your service. First image will be used as the cover photo.</p>
+                        
+                        <div class="mt-2 flex justify-center px-6 pt-8 pb-10 border-2 border-dashed border-gray-300 rounded-xl hover:border-[#C59A5A] transition-colors bg-white">
+                            <div class="space-y-3 text-center">
+                                <div class="mx-auto w-16 h-16 rounded-full bg-[#FEF5F7] flex items-center justify-center">
+                                    <i class="fas fa-cloud-upload-alt text-2xl text-[#C59A55]"></i>
+                                </div>
+                                <div class="text-sm text-gray-600">
+                                    <label for="file-upload" class="relative cursor-pointer font-medium text-[#C59A5A] hover:text-[#4E0C0C] focus-within:outline-none">
+                                        <span>Click to upload</span>
+                                        <input id="file-upload" name="file-upload" type="file" class="sr-only" multiple accept="image/*">
+                                    </label>
+                                    <p class="text-xs text-gray-500 mt-1">or drag and drop</p>
+                                </div>
+                                <p class="text-xs text-gray-500">PNG, JPG, GIF up to 10MB (Max 10 photos)</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Image Preview -->
+                        <div id="imagePreview" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 mt-6">
+                            <!-- Preview images will appear here -->
+                        </div>
+                    </div>
+
+                    <!-- Description -->
+                    <div class="pt-4">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-4 pb-2 border-b">Description</h3>
+                        <div>
+                            <label for="description" class="form-label">Service Description *</label>
+                            <textarea id="description" name="description" rows="5" required class="form-input" placeholder="Tell us about your service..."></textarea>
+                            <p class="text-sm text-gray-500 mt-1">Minimum 100 characters. Include details about the space, ambiance, and what makes it unique.</p>
+                        </div>
+                    </div>
+
+                    <!-- Contact Information -->
+                    <div class="pt-4">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-4 pb-2 border-b">Contact Information</h3>
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <label for="contactName" class="form-label">Contact Person *</label>
+                                <input type="text" id="contactName" name="contactName" required class="form-input" placeholder="Your full name">
+                            </div>
+                            <div>
+                                <label for="email" class="form-label">Email Address *</label>
+                                <input type="email" id="email" name="email" required class="form-input" placeholder="your@email.com">
+                            </div>
+                            <div>
+                                <label for="phone" class="form-label">Phone Number *</label>
+                                <div class="flex">
+                                    <span class="inline-flex items-center px-3 rounded-l-md border border-r-0 border-gray-300 bg-gray-50 text-gray-500 text-sm">
+                                        +91
+                                    </span>
+                                    <input type="tel" id="phone" name="phone" required class="form-input rounded-l-none" placeholder="98765 43210">
+                                </div>
+                            </div>
+                            <div>
+                                <label for="website" class="form-label">Website (optional)</label>
+                                <input type="url" id="website" name="website" class="form-input" placeholder="https://">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Terms and Submit -->
+                    <div class="pt-6 border-t border-gray-100">
+                        <div class="flex items-start mb-8">
+                            <div class="flex items-center h-5">
+                                <input id="terms" name="terms" type="checkbox" class="h-5 w-5 text-[#C59A5A] focus:ring-[#C59A5A] border-gray-300 rounded" required>
+                            </div>
+                            <div class="ml-3">
+                                <label for="terms" class="text-sm text-gray-600">
+                                    I agree to the <a href="#" class="font-medium text-[#C59A5A] hover:text-[#4E0C0C]">Terms of Service</a> and <a href="#" class="font-medium text-[#C59A5A] hover:text-[#4E0C0C]">Privacy Policy</a> <span class="text-red-500">*</span>
+                                </label>
+                                <p class="text-xs text-gray-500 mt-1">By submitting this form, you agree to our terms and conditions</p>
+                            </div>
+                        </div>
+                        
+                        <div class="text-center">
+                            <button type="submit" class="btn-primary w-full md:w-64 py-4 text-lg font-semibold">
+                                <i class="fas fa-paper-plane mr-2"></i> Submit Service
+                            </button>
+                            <p class="text-sm text-gray-500 mt-3">Our team will review your submission and get back to you within 24-48 hours.</p>
+                        </div>
+                    </div>
+
+                    <div class="pt-6 flex justify-end space-x-4">
+                        <button type="button" class="px-6 py-3 border border-gray-300 rounded-md text-gray-700 bg-white hover:bg-gray-50">
+                            Save as Draft
+                        </button>
+                        <button type="submit" class="btn-primary">
+                            Submit Venue
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center text-gray-800 mb-12">Frequently Asked Questions</h2>
+            
+            <div class="max-w-3xl mx-auto space-y-4">
+                <div class="border border-gray-200 rounded-lg overflow-hidden">
+                    <button class="w-full px-6 py-4 text-left font-medium text-gray-700 bg-gray-50 hover:bg-gray-100 focus:outline-none">
+                        How much does it cost to list my venue?
+                        <i class="fas fa-chevron-down float-right mt-1 text-gray-500"></i>
+                    </button>
+                    <div class="px-6 py-4 bg-white border-t border-gray-200">
+                        <p class="text-gray-600">Listing your venue on VenueVibee is completely free! We only charge a small commission on successful bookings made through our platform.</p>
+                    </div>
+                </div>
+                
+                <div class="border border-gray-200 rounded-lg overflow-hidden">
+                    <button class="w-full px-6 py-4 text-left font-medium text-gray-700 bg-gray-50 hover:bg-gray-100 focus:outline-none">
+                        How do I manage my bookings?
+                        <i class="fas fa-chevron-down float-right mt-1 text-gray-500"></i>
+                    </button>
+                    <div class="px-6 py-4 bg-white border-t border-gray-200">
+                        <p class="text-gray-600">Once your venue is approved, you'll get access to our vendor dashboard where you can manage all your bookings, update availability, and communicate with customers.</p>
+                    </div>
+                </div>
+                
+                <div class="border border-gray-200 rounded-lg overflow-hidden">
+                    <button class="w-full px-6 py-4 text-left font-medium text-gray-700 bg-gray-50 hover:bg-gray-100 focus:outline-none">
+                        How long does the approval process take?
+                        <i class="fas fa-chevron-down float-right mt-1 text-gray-500"></i>
+                    </button>
+                    <div class="px-6 py-4 bg-white border-t border-gray-200">
+                        <p class="text-gray-600">We typically review and approve new venue listings within 24-48 hours. You'll receive an email notification once your venue is live on our platform.</p>
+                    </div>
+                </div>
+                
+                <div class="text-center mt-8">
+                    <p class="text-gray-600">Have more questions? <a href="#" class="text-blue-600 hover:text-blue-800 font-medium">Contact our support team</a></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="bg-blue-600 text-white py-16">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-3xl font-bold mb-4">Ready to Get Started?</h2>
+            <p class="text-xl text-blue-100 mb-8 max-w-2xl mx-auto">Join thousands of venue owners who are growing their business with VenueVibee.</p>
+            <a href="#venueForm" class="inline-block bg-white text-blue-600 font-semibold px-8 py-3 rounded-lg hover:bg-blue-50 transition duration-200">
+                List Your Venue Now
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">VenueVibee</h3>
+                    <p class="text-gray-400">Your one-stop destination for finding and booking the perfect venue for any occasion.</p>
+                    <div class="flex space-x-4 mt-4">
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-gray-200 mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white">Home</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">About Us</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Browse Venues</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Services</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-gray-200 mb-4">For Venue Owners</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white">List Your Venue</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Pricing</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Resources</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Help Center</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-gray-200 mb-4">Contact Us</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt mt-1 mr-3 text-blue-400"></i>
+                            <span>123 Venue Street, Mumbai, Maharashtra 400001</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone-alt mr-3 text-blue-400"></i>
+                            <span>+91 98765 43210</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope mr-3 text-blue-400"></i>
+                            <span>info@venuevibee.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-12 pt-8 text-center text-gray-500 text-sm">
+                <p>© 2025 VenueVibee. All rights reserved. | <a href="#" class="hover:text-white">Privacy Policy</a> | <a href="#" class="hover:text-white">Terms of Service</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Add Supabase JS -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+        // Initialize Supabase
+        const SUPABASE_URL = 'https://lxmmbhluigdkxwzwcjpc.supabase.co';
+        const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imx4bW1iaGx1aWdka3h3endjanBjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjEzNjg2NDIsImV4cCI6MjA3Njk0NDY0Mn0.B6DP95sf2jI6Y-ubkd1j6Uk8VCPCooPfcdkiBHIyI7s';
+        
+        // Initialize Supabase client
+        const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+        
+        // Make sure Supabase is properly initialized
+        document.addEventListener('DOMContentLoaded', () => {
+            if (!window.supabase) {
+                console.error('Supabase not loaded!');
+                return;
+            }
+            console.log('Supabase initialized successfully');
+        });
+        // Form submission
+        document.getElementById('venueForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            // Show loading state
+            const submitBtn = this.querySelector('button[type="submit"]');
+            const originalBtnText = submitBtn.innerHTML;
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i> Submitting...';
+            
+            try {
+                // Collect form data
+                const formData = new FormData(this);
+                
+                // Get user ID if logged in, otherwise use null for guest submissions
+                const { data: { session } } = await supabase.auth.getSession();
+                const userId = session?.user?.id || null;
+                
+                // If you want to track guest submissions, you can store the email instead
+                const userEmail = formData.get('email') || 'guest@example.com';
+
+                // Get the selected service type
+                const serviceType = formData.get('serviceType');
+                const serviceName = formData.get('serviceName') || 'New Service';
+                
+                // Prepare the service data according to the database schema
+                const serviceData = {
+                    // Required fields
+                    name: serviceName,
+                    venue_type: serviceType, // Using venue_type to store service type
+                    description: formData.get('description') || `${serviceType} service`,
+                    address: formData.get('address') || '',
+                    city: formData.get('city') || '',
+                    state: formData.get('state') || '',
+                    country: 'India', // Default to India
+                    contact_email: formData.get('email') || 'guest@example.com',
+                    contact_phone: formData.get('phone') || '',
+                    capacity: parseInt(formData.get('capacity')) || 0,
+                    base_price: parseFloat(formData.get('priceRange')) || 0,
+                    price_range: formData.get('priceRange') ? 
+                        `₹${formData.get('priceRange')}` : '₹0',
+                    
+                    // User and status
+                    user_id: userId, // null for guests
+                    status: 'pending',
+                    is_approved: false,
+                    is_featured: false,
+                    
+                    // Additional fields
+                    created_at: new Date().toISOString(),
+                    amenities: formData.getAll('amenities').length > 0 
+                        ? formData.getAll('amenities') 
+                        : null,
+                    
+                    // Initialize other fields
+                    rating: 0,
+                    review_count: 0,
+                    price_per_extra_person: null,
+                    pricing_details: null,
+                    addons: null,
+                    custom_addon: null,
+                    image_urls: null
+                };
+                
+                console.log('Submitting venue data:', serviceData);
+
+                console.log('Submitting to Supabase:', serviceData);
+
+                // Insert service into Supabase
+                const { data: result, error } = await supabase
+                    .from('venues')
+                    .insert([serviceData])
+                    .select();
+
+                if (error) throw error;
+
+                // Handle image uploads if any files are selected
+                const files = fileInput.files;
+                if (files && files.length > 0) {
+                    const serviceId = result[0].id;
+                    await uploadVenueImages(serviceId, files);
+                }
+                
+                // Show success message
+                alert(`Thank you for listing your ${serviceType} service! Our team will review your submission and get back to you within 24-48 hours.`);
+                this.reset();
+                document.getElementById('imagePreview').innerHTML = '';
+                
+            } catch (error) {
+                console.error('Error submitting form:', error);
+                alert(`Error: ${error.message || 'There was an error submitting your form. Please try again.'}`);
+            } finally {
+                // Reset button state
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalBtnText;
+            }
+        });
+
+        // Function to upload venue images to Supabase Storage
+        async function uploadVenueImages(venueId, files) {
+            const uploadPromises = [];
+            
+            for (let i = 0; i < Math.min(files.length, 10); i++) {
+                const file = files[i];
+                if (!file.type.startsWith('image/')) continue;
+                
+                const fileExt = file.name.split('.').pop();
+                const fileName = `${venueId}/${Date.now()}-${i}.${fileExt}`;
+                
+                // Upload to Supabase Storage
+                const { data, error } = await supabase.storage
+                    .from('venue-images')
+                    .upload(`public/${fileName}`, file);
+                
+                if (error) {
+                    console.error('Error uploading image:', error);
+                    continue;
+                }
+                
+                // Get public URL
+                const { data: { publicUrl } } = supabase.storage
+                    .from('venue-images')
+                    .getPublicUrl(`public/${fileName}`);
+                
+                // Add to venue_images table
+                uploadPromises.push(
+                    supabase
+                        .from('venue_images')
+                        .insert([
+                            { 
+                                venue_id: venueId, 
+                                url: publicUrl,
+                                is_primary: i === 0 // First image is primary
+                            }
+                        ])
+                );
+            }
+            
+            return Promise.all(uploadPromises);
+        }
+        
+        // Image upload preview
+        const fileInput = document.createElement('input');
+        fileInput.type = 'file';
+        fileInput.multiple = true;
+        fileInput.accept = 'image/*';
+        fileInput.style.display = 'none';
+        document.body.appendChild(fileInput);
+        
+        document.querySelector('.border-dashed').addEventListener('click', () => fileInput.click());
+        
+        fileInput.addEventListener('change', function(e) {
+            const files = Array.from(e.target.files).slice(0, 10); // Limit to 10 files
+            const preview = document.getElementById('imagePreview');
+            preview.innerHTML = ''; // Clear previous previews
+            
+            files.forEach(file => {
+                if (!file.type.startsWith('image/')) return;
+                
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const div = document.createElement('div');
+                    div.className = 'relative group';
+                    div.innerHTML = `
+                        <img src="${e.target.result}" class="w-full h-32 object-cover rounded-lg" alt="Preview">
+                        <button type="button" class="absolute top-2 right-2 bg-red-500 text-white rounded-full w-6 h-6 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                            <i class="fas fa-times text-xs"></i>
+                        </button>
+                    `;
+                    preview.appendChild(div);
+                    
+                    // Add remove functionality
+                    const removeBtn = div.querySelector('button');
+                    removeBtn.addEventListener('click', () => {
+                        div.remove();
+                        // Here you would also need to handle removing the file from the FileList
+                        // which requires more complex handling (e.g., using DataTransfer)
+                    });
+                };
+                reader.readAsDataURL(file);
+            });
+        });
+        
+        // Initialize tooltips
+        document.querySelectorAll('[data-tooltip]').forEach(el => {
+            el.addEventListener('mouseenter', function() {
+                const tooltip = document.createElement('div');
+                tooltip.className = 'absolute z-10 bg-gray-800 text-white text-xs rounded py-1 px-2 bottom-full mb-2 left-1/2 transform -translate-x-1/2 whitespace-nowrap';
+                tooltip.textContent = this.dataset.tooltip;
+                this.appendChild(tooltip);
+                
+                // Position the tooltip
+                const rect = this.getBoundingClientRect();
+                tooltip.style.left = '50%';
+                tooltip.style.top = (rect.top - tooltip.offsetHeight - 5) + 'px';
+                
+                this._tooltip = tooltip;
+            });
+            
+            el.addEventListener('mouseleave', function() {
+                if (this._tooltip) {
+                    this._tooltip.remove();
+                    delete this._tooltip;
+                }
+            });
+        });
+    </script>
+</body>
+</html>

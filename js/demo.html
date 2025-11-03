@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VenueVibe - Booking Demo</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Inter font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <!-- Load our components -->
+    <script type="module" src="/js/main.js"></script>
+    <script>
+        // Ultra-early script - runs immediately when head loads
+        console.log('🚀 HEAD SCRIPT: Starting venue setup...');
+
+        // Set up venue data globally
+        window.venueData = {
+            id: '5d39c19e-9924-4191-8316-96efa3880316',
+            name: 'hgfhjj',
+            base_price: 5000
+        };
+
+        console.log('✅ HEAD SCRIPT: Venue data ready:', window.venueData);
+
+        // Function to update booking form
+        window.updateBookingForm = function(venue) {
+            const bookingForm = document.querySelector('booking-form');
+            if (bookingForm && venue) {
+                bookingForm.setAttribute('venue-id', venue.id);
+                bookingForm.setAttribute('venue-name', venue.name);
+                bookingForm.setAttribute('price-per-hour', venue.base_price);
+                bookingForm.setAttribute('currency', '₹');
+                console.log('✅ HEAD SCRIPT: Booking form updated with venue:', venue.name);
+            }
+        };
+
+        // Try to update form as soon as possible
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('🚀 HEAD SCRIPT: DOM ready, updating form...');
+            if (window.venueData) {
+                window.updateBookingForm(window.venueData);
+            }
+        });
+
+        // Also try immediately
+        setTimeout(() => {
+            console.log('🚀 HEAD SCRIPT: Immediate update attempt...');
+            if (window.venueData) {
+                window.updateBookingForm(window.venueData);
+            }
+        }, 1);
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            @apply text-gray-900 bg-gray-50;
+        }
+        
+        /* Add some basic styling for the demo */
+        .demo-section {
+            @apply py-12 px-4 max-w-6xl mx-auto;
+        }
+        
+        .demo-card {
+            @apply bg-white rounded-lg shadow-md overflow-hidden mb-8;
+        }
+        
+        .demo-header {
+            @apply bg-gradient-to-r from-blue-600 to-blue-800 text-white p-6;
+        }
+        
+        .demo-content {
+            @apply p-6;
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <header class="bg-white shadow-sm">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <h1 class="text-2xl font-bold text-blue-600">VenueVibe</h1>
+            <nav>
+                <ul class="flex space-x-6">
+                    <li><a href="../browse-venues.html" class="text-gray-600 hover:text-blue-600">Browse Venues</a></li>
+                    <li><a href="#book-now-button" class="text-gray-600 hover:text-blue-600">Book Now Button</a></li>
+                    <li><a href="#booking-form" class="text-gray-600 hover:text-blue-600">Booking Form</a></li>
+                    <li><a href="#booking-modal" class="text-gray-600 hover:text-blue-600">Booking Modal</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="bg-gradient-to-r from-blue-600 to-blue-800 text-white py-20">
+            <div class="container mx-auto px-4 text-center">
+                <h1 class="text-4xl md:text-5xl font-bold mb-4">Venue Booking Components</h1>
+                <p class="text-xl text-blue-100 max-w-2xl mx-auto">Reusable booking components for your venue booking platform</p>
+            </div>
+        </section>
+
+        <!-- Book Now Button Demo -->
+        <section id="book-now-button" class="demo-section">
+            <div class="demo-card">
+                <div class="demo-header">
+                    <h2 class="text-2xl font-bold">Book Now Button</h2>
+                    <p class="text-blue-100">A customizable button to trigger the booking flow</p>
+                </div>
+                <div class="demo-content">
+                    <h3 class="text-lg font-semibold mb-4">Examples</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                        <div class="p-4 border rounded-lg">
+                            <h4 class="font-medium mb-3">Primary Button</h4>
+                            <book-now-button 
+                                venue-id="5d39c19e-9924-4191-8316-96efa3880316" 
+                                venue-name="hgfhjj" 
+                                price-per-hour="5000"
+                                currency="₹"
+                                variant="primary"
+                                size="medium"
+                            ></book-now-button>
+                        </div>
+                        <div class="p-4 border rounded-lg">
+                            <h4 class="font-medium mb-3">Secondary Button</h4>
+                            <book-now-button 
+                                venue-id="5d39c19e-9924-4191-8316-96efa3880316" 
+                                venue-name="hgfhjj" 
+                                price-per-hour="5000"
+                                currency="₹"
+                                variant="secondary"
+                                size="medium"
+                            ></book-now-button>
+                        </div>
+                        <div class="p-4 border rounded-lg">
+                            <h4 class="font-medium mb-3">Text Button</h4>
+                            <book-now-button 
+                                venue-id="5d39c19e-9924-4191-8316-96efa3880316" 
+                                venue-name="hgfhjj" 
+                                variant="text"
+                                size="medium"
+                            >Check Availability</book-now-button>
+                        </div>
+                    </div>
+                    
+                    <h3 class="text-lg font-semibold mb-4">Usage</h3>
+                    <pre class="bg-gray-800 text-gray-100 p-4 rounded-lg overflow-x-auto text-sm mb-4"><code>&lt;book-now-button 
+    venue-id="5d39c19e-9924-4191-8316-96efa3880316" 
+    venue-name="hgfhjj" 
+    price-per-hour="5000"
+    currency="₹"
+    variant="primary"
+    size="medium"
+    full-width
+&gt;Book Now&lt;/book-now-button&gt;</code></pre>
+
+                    <h4 class="font-medium mb-2">Attributes:</h4>
+                    <ul class="list-disc pl-5 space-y-2 mb-6 text-gray-700">
+                        <li><code>venue-id</code> (required): Unique identifier for the venue</li>
+                        <li><code>venue-name</code> (required): Display name of the venue</li>
+                        <li><code>price-per-hour</code>: Price per hour for the venue</li>
+                        <li><code>currency</code>: Currency symbol (default: '₹')</li>
+                        <li><code>variant</code>: Button style ('primary', 'secondary', or 'text')</li>
+                        <li><code>size</code>: Button size ('small', 'medium', or 'large')</li>
+                        <li><code>full-width</code>: Make the button full width</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Booking Form Demo -->
+        <section id="booking-form" class="demo-section">
+            <div class="demo-card">
+                <div class="demo-header">
+                    <h2 class="text-2xl font-bold">Booking Form</h2>
+                    <p class="text-blue-100">A complete form for collecting booking information</p>
+                </div>
+                <div class="demo-content">
+                    <div class="max-w-md mx-auto">
+                        <booking-form
+                            venue-id=""
+                            venue-name="Loading venues..."
+                            price-per-hour="0"
+                            currency="₹">
+                        </booking-form>
+                        <p class="text-sm text-gray-500 mt-4 text-center">Real venues loaded from your Supabase database</p>
+                    </div>
+                    
+                    <h3 class="text-lg font-semibold mt-8 mb-4">Usage</h3>
+                    <pre class="bg-gray-800 text-gray-100 p-4 rounded-lg overflow-x-auto text-sm mb-4"><code>&lt;booking-form&gt;
+    &lt;!-- Form includes built-in venue selection --&gt;
+    &lt;!-- Users select venue directly in the form --&gt;
+    &lt;!-- Form updates with pricing and venue details --&gt;
+    &lt;!-- Database integration with fallback options --&gt;
+&lt;/booking-form&gt;</code></pre>
+
+                    <h4 class="font-medium mb-2">Features:</h4>
+                    <ul class="list-disc pl-5 space-y-2 mb-6 text-gray-700">
+                        <li><code>Flexible Database Integration</code>: Works with any column structure</li>
+                        <li><code>Real-time Fetching</code>: Loads venues directly from your Supabase</li>
+                        <li><code>Smart Field Detection</code>: Automatically finds name, price, location fields</li>
+                        <li><code>Comprehensive Logging</code>: Shows exactly what's in your database</li>
+                        <li><code>Error Handling</code>: Works even if database structure is different</li>
+                        <li><code>Live Updates</code>: Form updates immediately when venue selected</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Booking Modal Demo -->
+        <section id="booking-modal" class="demo-section">
+            <div class="demo-card">
+                <div class="demo-header">
+                    <h2 class="text-2xl font-bold">Booking Modal</h2>
+                    <p class="text-blue-100">A modal dialog containing the booking form</p>
+                </div>
+                <div class="demo-content">
+                    <div class="text-center">
+                        <button id="openModalBtn" class="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition-colors">
+                            Open Booking Modal
+                        </button>
+                    </div>
+                    
+                    <h3 class="text-lg font-semibold mt-8 mb-4">Usage</h3>
+                    <pre class="bg-gray-800 text-gray-100 p-4 rounded-lg overflow-x-auto text-sm mb-4"><code>// Modal opens with the first available venue from database
+&lt;button id="openModalBtn"&gt;Open Booking Modal&lt;/button&gt;
+
+// JavaScript (in main.js) handles venue selection and modal opening
+// Modal will show real venue data from your Supabase database</code></pre>
+
+                    <h4 class="font-medium mb-2">Methods:</h4>
+                    <ul class="list-disc pl-5 space-y-2 mb-6 text-gray-700">
+                        <li><code>open()</code>: Opens the modal</li>
+                        <li><code>close()</code>: Closes the modal</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-gray-800 text-white py-8">
+        <div class="container mx-auto px-4 text-center">
+            <p>© 2023 VenueVibe. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        console.log(' DEMO PAGE: Testing database connection...');
+
+        // Test database connection immediately
+        fetch('https://lxmmbhluigdkxwzwcjpc.supabase.co/rest/v1/venues', {
+            method: 'GET',
+            headers: {
+                'apikey': 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imx4bW1iaGx1aWdka3h3endjanBjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjEzNjg2NDIsImV4cCI6MjA3Njk0NDY0Mn0.B6DP95sf2jI6Y-ubkd1j6Uk8VCPCooPfcdkiBHIyI7s',
+                'Content-Type': 'application/json'
+            }
+        })
+        .then(response => {
+            console.log(' Database test response:', response.status, response.statusText);
+            return response.json();
+        })
+        .then(data => {
+            console.log(' Database test data:', data);
+            console.log(' Data type:', typeof data);
+            console.log(' Is array?', Array.isArray(data));
+            console.log(' Number of venues found:', data ? data.length : 0);
+            if (data && data.length > 0) {
+                console.log(' Venues in database:');
+                data.forEach((venue, index) => {
+                    const name = venue.name || 'Unnamed Venue';
+                    const price = venue.base_price || 0;
+                    const address = venue.address || '';
+                    const city = venue.city || '';
+                    console.log(`   ${index + 1}. ${name}${price > 0 ? ' - ₹' + price : ''}${address ? ' (' + address : ''}${city ? ', ' + city + ')' : ''})`);
+                });
+                console.log(' Full venue details:', data);
+                console.log(' Available columns:', Object.keys(data[0]));
+            } else {
+                console.log(' No venues found in database. Please add some venues.');
+                console.log(' To add venues:');
+                console.log('   1. Go to your Supabase Dashboard');
+                console.log('   2. Go to Table Editor → venues');
+                console.log('   3. Click "Insert" and add venues with name, base_price, address');
+                console.log('   4. Or run SQL: INSERT INTO venues (name, base_price, address) VALUES ("Grand Ballroom", 15000, "123 Main St")');
+            }
+        })
+        .catch(error => {
+            console.error(' Database connection failed:', error);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Venue Details - VenueVibe</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#C59A5C',
+                        secondary: '#E8C4C4',
+                        maroon: '#8B0000',
+                        light: '#FFF5E6',
+                        dark: '#2C1810',
+                    },
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    boxShadow: {
+                        'card': '0 4px 20px rgba(0, 0, 0, 0.08)',
+                        'card-hover': '0 10px 25px rgba(0, 0, 0,0.12)',
+                    },
+                    borderRadius: {
+                        'xl': '1rem',
+                        '2xl': '1.5rem',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        :root {
+            --color-primary: #C59A5C;
+            --color-secondary: #E8C4C4;
+            --color-maroon: #8B0000;
+            --color-light: #FFF5E6;
+            --color-dark: #2C1810;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #FFF9F0;
+            color: #2C1810;
+        }
+        
+        .btn-primary {
+            @apply bg-primary hover:bg-opacity-90 text-white font-medium py-2.5 px-6 rounded-lg transition-all duration-300 transform hover:scale-105;
+        }
+        
+        .btn-outline {
+            @apply border-2 border-primary text-primary hover:bg-primary hover:text-white font-medium py-2 px-6 rounded-lg transition-all duration-300;
+        }
+        
+        .card-hover {
+            @apply transition-all duration-300 transform hover:-translate-y-1 hover:shadow-lg;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #FFF9F0 0%, #FFEBD6 100%);
+        }
+        
+        .section-padding {
+            @apply py-12 md:py-20 lg:py-24;
+        }
+    </style>
+</head>
+<body class="gradient-bg">
+    <!-- Navigation -->
+    <nav class="bg-white/80 backdrop-blur-md shadow-sm sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center">
+                    <a href="index.html" class="flex items-center space-x-2">
+                        <span class="text-2xl font-bold text-[#C59A5A]">VenueVibe</span>
+                    </a>
+                </div>
+                <div class="flex items-center space-x-2
+                ">
+                    <a href="browse-venues.html" class="flex items-center text-[#C59A5A] hover:text-[#B38B4A] transition-colors font-medium">
+                        <i class="fas fa-arrow-left mr-2"></i>
+                        Back to Venues
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Venue Details -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 section-padding">
+        <div id="venue-details" class="bg-white/80 backdrop-blur-sm rounded-2xl shadow-card overflow-hidden border border-white/50">
+            <!-- Loading state -->
+            <div id="loading" class="p-8 text-center">
+                <div class="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-primary mx-auto"></div>
+                <p class="mt-4 text-gray-600">Loading venue details...</p>
+            </div>
+
+            <!-- Error state -->
+            <div id="error" class="hidden p-8 text-center">
+                <div class="mx-auto flex items-center justify-center h-12 w-12 rounded-full bg-red-100">
+                    <svg class="h-6 w-6 text-red-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </div>
+                <h3 class="mt-3 text-lg font-medium text-gray-900">Error loading venue</h3>
+                <p class="mt-1 text-gray-500">We couldn't load the venue details. Please try again later.</p>
+                <div class="mt-6">
+                    <button onclick="window.location.href='index.html'" class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-primary hover:bg-opacity-90 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary">
+                        Back to Venues
+                    </button>
+                </div>
+            </div>
+
+            <!-- Venue content will be inserted here -->
+            <div id="venue-content" class="hidden">
+                <!-- Will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Leaflet for maps -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+          integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/mZEZxs5owQYv6OMeY="
+          crossorigin=""/>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+            integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+            crossorigin=""></script>
+            
+    <script type="module">
+        // Initialize map if coordinates are available
+        function initMap(lat, lng) {
+            if (!lat || !lng) return;
+            
+            const map = L.map('map').setView([lat, lng], 13);
+            
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+            }).addTo(map);
+            
+            L.marker([lat, lng])
+                .addTo(map)
+                .bindPopup('${venue.name}')
+                .openPopup();
+        }
+        
+        // Prevent media playback errors
+        (function() {
+            const originalPlay = HTMLMediaElement.prototype.play;
+            HTMLMediaElement.prototype.play = function() {
+                return new Promise((resolve, reject) => {
+                    originalPlay.call(this).then(resolve).catch(e => {
+                        // Silently handle the error
+                        console.debug('Media playback prevented:', e);
+                        resolve();
+                    });
+                });
+            };
+        })();
+
+        import { createClient } from 'https://esm.sh/@supabase/supabase-js';
+        
+        // Initialize Supabase
+        const supabaseUrl = 'https://lxmmbhluigdkxwzwcjpc.supabase.co';
+        const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imx4bW1iaGx1aWdka3h3endjanBjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjEzNjg2NDIsImV4cCI6MjA3Njk0NDY0Mn0.B6DP95sf2jI6Y-ubkd1j6Uk8VCPCooPfcdkiBHIyI7s';
+        const supabase = createClient(supabaseUrl, supabaseKey);
+
+        // Get venue ID from URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const venueId = urlParams.get('id');
+
+        // DOM elements
+        const loadingElement = document.getElementById('loading');
+        const errorElement = document.getElementById('error');
+        const venueContent = document.getElementById('venue-content');
+
+        // Fetch and display venue details
+        async function loadVenueDetails() {
+            if (!venueId) {
+                showError();
+                return;
+            }
+
+            try {
+                // Fetch venue details with amenities
+                const { data: venue, error } = await supabase
+                    .from('venues')
+                    .select(`
+                        *,
+                        venue_images(url)
+                    `)
+                    .eq('id', venueId)
+                    .single();
+                
+                // Debug: Log the fetched venue data
+                console.log('Fetched venue data:', venue);
+
+                if (error) throw error;
+                
+                // Store venue globally for map initialization
+                window.venue = venue;
+
+                // Display venue details
+                displayVenue(venue);
+            } catch (error) {
+                console.error('Error loading venue:', error);
+                showError();
+            }
+        }
+
+        // Display venue details
+        function displayVenue(venue) {
+            if (!venue) {
+                showError();
+                return;
+            }
+
+            // Format amenities
+            let amenities = [];
+            try {
+                // Check if amenities exist and parse them
+                if (venue.amenities) {
+                    if (typeof venue.amenities === 'string') {
+                        amenities = JSON.parse(venue.amenities);
+                    } else if (Array.isArray(venue.amenities)) {
+                        amenities = venue.amenities;
+                    }
+                }
+                console.log('Parsed amenities:', amenities);
+            } catch (e) {
+                console.error('Error parsing amenities:', e);
+                amenities = [];
+            }
+
+            // Create amenities section HTML
+            const formattedAmenities = `
+                <div class="mt-8">
+                    <div class="flex items-center mb-4">
+                        <div class="h-1 w-8 bg-primary rounded-full"></div>
+                        <h3 class="ml-3 text-xl font-semibold text-gray-900">Amenities</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        ${amenities.length > 0 
+                            ? amenities.map(amenity => `
+                                <span class="inline-flex items-center px-3 py-1.5 rounded-full text-sm font-medium bg-white text-gray-800 border border-gray-200 shadow-sm">
+                                    <i class="fas fa-check-circle text-green-500 mr-2"></i>
+                                    ${amenity}
+                                </span>`
+                              ).join('')
+                            : '<p class="text-gray-500">No amenities listed for this venue.</p>'
+                        }
+                    </div>
+                </div>
+            `;
+
+            // Format event types
+            const eventTypes = venue.event_types ? venue.event_types.split(',').map(type => type.trim()) : [];
+            const formattedEventTypes = eventTypes.map(type => 
+                `<span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-primary-100 text-primary-800 mr-2 mb-2">
+                    ${type}
+                </span>`
+            ).join('');
+            
+            // Format price
+            const formatPrice = (price) => {
+                if (!price) return 'Contact for pricing';
+                return new Intl.NumberFormat('en-IN', {
+                    style: 'currency',
+                    currency: 'INR',
+                    maximumFractionDigits: 0
+                }).format(price);
+            };
+
+            // Create gallery if there are images
+            let galleryHtml = '';
+            if (venue.venue_images && venue.venue_images.length > 0) {
+                galleryHtml = `
+                    <div class="mb-8">
+                        <h3 class="text-lg font-medium text-gray-900 mb-4">Gallery</h3>
+                        <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+                            ${venue.venue_images.map(img => `
+                                <div class="rounded-lg overflow-hidden">
+                                    <img src="${img.url}" alt="${venue.name}" class="w-full h-48 object-cover rounded-lg hover:opacity-90 transition-opacity">
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+
+            // Main content
+            venueContent.innerHTML = `
+                <!-- Main Image -->
+                <div class="relative h-[500px] bg-gradient-to-br from-primary/20 to-maroon/20">
+                    <div class="absolute inset-0 overflow-hidden">
+                        <img src="${venue.venue_images && venue.venue_images[0] ? venue.venue_images[0].url : 'https://images.unsplash.com/photo-1516450360452-93177f5e28e7?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80'}" 
+                             alt="${venue.name}" 
+                             class="w-full h-full object-cover">
+                    </div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent">
+                        <div class="absolute bottom-0 left-0 right-0 p-8 text-white">
+                            <h1 class="text-4xl md:text-5xl font-bold mb-2">${venue.name}</h1>
+                            <div class="flex flex-wrap items-center gap-4 mb-4">
+                                <div class="flex items-center text-lg bg-white/20 backdrop-blur-sm px-4 py-2 rounded-full">
+                                    <i class="fas fa-map-marker-alt mr-2"></i>
+                                    <span>${venue.city}, ${venue.country}</span>
+                                </div>
+                                ${venue.venue_type ? `
+                                <div class="flex items-center text-lg bg-white/20 backdrop-blur-sm px-4 py-2 rounded-full">
+                                    <i class="fas fa-tag mr-2"></i>
+                                    <span>${venue.venue_type}</span>
+                                </div>` : ''}
+                                ${venue.capacity ? `
+                                <div class="flex items-center text-lg bg-white/20 backdrop-blur-sm px-4 py-2 rounded-full">
+                                    <i class="fas fa-users mr-2"></i>
+                                    <span>Up to ${venue.capacity} guests</span>
+                                </div>` : ''}
+                            </div>
+                            <div class="flex items-center">
+                                ${venue.base_price ? `
+                                    <div class="bg-primary/90 text-white px-6 py-3 rounded-lg font-bold text-xl shadow-lg">
+                                        Starting from ${formatPrice(venue.base_price)}
+                                    </div>
+                                ` : `
+                                    <div class="bg-maroon/90 text-white px-6 py-3 rounded-lg font-bold text-xl">
+                                        Contact for pricing
+                                    </div>
+                                `}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Main Content -->
+                <div class="p-8">
+                    <!-- Description -->
+                    <div class="mb-12">
+                        <div class="flex items-center mb-6">
+                            <div class="h-1 w-12 bg-primary rounded-full"></div>
+                            <h2 class="ml-4 text-3xl font-serif font-bold text-dark">About This Venue</h2>
+                        </div>
+                        <div class="prose max-w-none text-gray-700 leading-relaxed mb-8">
+                            ${venue.description ? venue.description.replace(/\n/g, '<br><br>') : '<p class="text-gray-500 italic">No description available for this venue.</p>'}
+                        </div>
+                        
+                        <!-- Display Amenities -->
+                        ${formattedAmenities}
+                    </div>
+
+                    <!-- Details Grid -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+                        <!-- Capacity -->
+                        <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+                            <div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mb-4">
+                                <i class="fas fa-users text-xl text-primary"></i>
+                            </div>
+                            <h3 class="text-sm font-medium text-gray-500 mb-1">Capacity</h3>
+                            <p class="text-xl font-semibold text-dark">${venue.capacity || 'N/A'} <span class="text-gray-500 text-base">people</span></p>
+                        </div>
+                        
+                        <!-- Price -->
+                        <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+                            <div class="w-12 h-12 rounded-full bg-maroon/10 flex items-center justify-center mb-4">
+                                <i class="fas fa-tag text-xl text-maroon"></i>
+                            </div>
+                            <h3 class="text-sm font-medium text-gray-500 mb-1">Starting Price</h3>
+                            ${venue.base_price ? `
+                                <p class="text-xl font-semibold text-dark">${formatPrice(venue.base_price)}</p>
+                                ${venue.pricing_details ? `
+                                    <p class="text-sm text-gray-600 mt-1">${venue.pricing_details.substring(0, 30)}${venue.pricing_details.length > 30 ? '...' : ''}</p>
+                                ` : ''}
+                            ` : `
+                                <p class="text-xl font-semibold text-dark">Contact for pricing</p>
+                            `}
+                        </div>
+                        
+                        <!-- Contact -->
+                        <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+                            <div class="w-12 h-12 rounded-full bg-secondary/20 flex items-center justify-center mb-4">
+                                <i class="fas fa-envelope text-xl text-maroon"></i>
+                            </div>
+                            <h3 class="text-sm font-medium text-gray-500 mb-1">Contact</h3>
+                            <p class="text-lg font-medium text-dark truncate">${venue.contact_email || venue.phone || 'N/A'}</p>
+                        </div>
+                        
+                        <!-- Action Button -->
+                        <div class="bg-gradient-to-br from-primary to-maroon p-6 rounded-xl shadow-md flex flex-col justify-center">
+                            <h3 class="text-white font-medium mb-3">Ready to book this venue?</h3>
+                            <button onclick="window.location.href='#contact'" class="btn-outline bg-white/10 border-white/30 text-white hover:bg-white hover:text-maroon w-full">
+                                Enquire Now
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Event Types -->
+                    ${eventTypes.length > 0 ? `
+                        <div class="mb-12">
+                            <div class="flex items-center mb-4">
+                                <div class="h-1 w-8 bg-primary rounded-full"></div>
+                                <h3 class="ml-3 text-xl font-serif font-bold text-dark">Suitable For</h3>
+                            </div>
+                            <div class="flex flex-wrap gap-2">
+                                ${eventTypes.map(type => `
+                                    <span class="inline-flex items-center px-4 py-2 rounded-full text-sm font-medium bg-primary/10 text-primary border border-primary/20">
+                                        <i class="fas fa-calendar-check mr-2"></i>
+                                        ${type.trim()}
+                                    </span>
+                                `).join('')}
+                            </div>
+                        </div>
+                    ` : ''}
+
+                    <!-- Gallery -->
+                    ${galleryHtml ? `
+                        <div class="mb-12">
+                            <div class="flex items-center mb-6">
+                                <div class="h-1 w-8 bg-primary rounded-full"></div>
+                                <h3 class="ml-4 text-2xl font-serif font-bold text-dark">Gallery</h3>
+                            </div>
+                            ${galleryHtml}
+                        </div>
+                    ` : ''}
+
+                    <!-- Location Map -->
+                    <div class="mb-12 bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                        <div class="flex items-center mb-6">
+                            <div class="h-1 w-8 bg-maroon rounded-full"></div>
+                            <h3 class="ml-4 text-2xl font-serif font-bold text-dark">Location</h3>
+                        </div>
+                        <div class="bg-gray-100 rounded-xl overflow-hidden h-80 relative">
+                            <div id="map" class="w-full h-full"></div>
+                            <div class="absolute bottom-4 left-4 bg-white px-4 py-2 rounded-lg shadow-md">
+                                <div class="flex items-center">
+                                    <i class="fas fa-map-marker-alt text-maroon mr-2"></i>
+                                    <span>${venue.address || venue.city || 'Location not specified'}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CTA Section -->
+                    <div class="bg-gradient-to-r from-primary/5 to-maroon/5 p-8 md:p-12 rounded-2xl text-center">
+                        <h3 class="text-2xl md:text-3xl font-serif font-bold text-dark mb-4">Ready to book ${venue.name}?</h3>
+                        <p class="text-gray-600 max-w-2xl mx-auto mb-8">Contact us now to check availability and get the best rates for your event.</p>
+                        <div class="flex flex-col sm:flex-row justify-center gap-4">
+                            <a href="#contact" class="btn-primary inline-flex items-center justify-center">
+                                <i class="fas fa-envelope mr-2"></i>
+                                Send Enquiry
+                            </a>
+                            <a href="tel:${venue.phone || ''}" class="btn-outline border-maroon text-maroon hover:bg-maroon hover:text-white inline-flex items-center justify-center">
+                                <i class="fas fa-phone-alt mr-2"></i>
+                                Call Now
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            // Hide loading, show content
+            loadingElement.classList.add('hidden');
+            venueContent.classList.remove('hidden');
+        }
+
+        // Show error state
+        function showError() {
+            loadingElement.classList.add('hidden');
+            errorElement.classList.remove('hidden');
+            venueContent.classList.add('hidden');
+        }
+
+        // Initialize with error handling
+        document.addEventListener('DOMContentLoaded', () => {
+            try {
+                loadVenueDetails().then(() => {
+                    // Initialize map after venue is loaded
+                    if (window.venue && window.venue.latitude && window.venue.longitude) {
+                        initMap(window.venue.latitude, window.venue.longitude);
+                    }
+                });
+            } catch (error) {
+                console.error('Initialization error:', error);
+                showError();
+            }
+        });
+        
+        // Make venue available globally for map initialization
+        window.venue = null;
+    </script>
+</body>
+</html>
